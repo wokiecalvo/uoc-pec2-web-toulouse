@@ -1,0 +1,130 @@
+.navbar {
+  align-items: center;
+  background-color: #333;
+  display: flex;
+  height: 60px;
+  justify-content: space-between;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  .navbar_content {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: space-between;
+    max-width: 1200px;
+    padding: 0 1rem;
+    width: 100%;
+  }
+
+  .navbar_left {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    margin-right: auto;
+  }
+
+  .navbar_logo {
+    cursor: pointer;
+    max-height: 40px;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+    width: auto;
+  }
+
+  .navbar_logo.rotation {
+    transform: rotate(360deg);
+  }
+
+  .navbar_toggle {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: none;
+    font-size: 2rem;
+
+    @media (width <=768px) {
+      display: block;
+    }
+  }
+
+  .navbar_links {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @media (width <=768px) {
+      align-items: flex-start;
+      background-color: #333;
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      left: 0;
+      padding: 1rem;
+      position: absolute;
+      right: 0;
+      top: 60px;
+
+      &.is-collapsed {
+        display: flex;
+      }
+    }
+  }
+
+  .navbar_links a {
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  li {
+    list-style: none;
+    position: relative;
+
+    a {
+      color: #fff;
+      display: block;
+      padding: 0.5rem;
+      text-decoration: none;
+
+      &:hover {
+        color: #bc922e;
+      }
+    }
+
+    .dropdown-menu {
+      background: #444;
+      border-radius: 4px;
+      display: none;
+      left: 0;
+      min-width: 150px;
+      position: absolute;
+      top: 100%;
+
+      a {
+        padding: 0.5rem 1rem;
+
+        &:hover {
+          background: #555;
+        }
+      }
+
+      @media (width <=768px) {
+        background: #222;
+        position: relative;
+      }
+    }
+
+    &.show .dropdown-menu {
+      display: block;
+    }
+  }
+}

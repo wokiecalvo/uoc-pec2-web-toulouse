@@ -1,0 +1,142 @@
+@import "https://fonts.googleapis.com/css2?family=BBH+Sans+Bogle:wght@400&display=swap";
+
+/* ==== CONTENEDOR ==== */
+.collapsible-container {
+  align-items: stretch;
+  aspect-ratio: 21 / 9;
+  display: flex;
+  flex-wrap: nowrap;
+  margin: 0 calc(-50vw + 50%);
+  margin-bottom: 2rem;
+  min-height: clamp(260px, 36vw, 520px);
+  overflow: hidden;
+  position: relative;
+  transition: all .3s ease;
+  width: 100vw;
+}
+
+/* ==== IMAGE ==== */
+.image {
+  cursor: pointer;
+  flex: 1 1 100%;
+  overflow: hidden;
+  position: relative;
+  transition: flex-basis .3s ease;
+
+  &::after {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 35%), rgb(0 0 0 / 25%));
+    content: "";
+    inset: 0;
+    opacity: 0.6;
+    pointer-events: none;
+    position: absolute;
+  }
+}
+
+.image img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+  width: 100%;
+}
+
+/* ==== TITLE ==== */
+.image-title {
+  color: #fff;
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.5rem);
+  font-weight: 700;
+  left: 50%;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  position: absolute;
+  text-align: center;
+  text-decoration: none;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: all .3s ease;
+  z-index: 2;
+}
+
+.bbh-sans-bogle-regular {
+  font-family: "BBH Sans Bogle", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.image:hover img {
+  transform: scale(1.05);
+}
+
+.image:hover .image-title {
+  color: #bc922e;
+  letter-spacing: 0.5px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ==== TEXT ==== */
+.text {
+  display: flex;
+  flex: 0 0 0%;
+  opacity: 0;
+  overflow: hidden;
+  transition: flex-basis .3s ease, opacity .3s ease;
+}
+
+.text-content {
+  background: transparent;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* ==== DESKTOP==== */
+.collapsible-container.active .image {
+  flex-basis: 50%;
+}
+
+.collapsible-container.active .text {
+  flex-basis: 50%;
+  opacity: 1;
+}
+
+/* ==== MOBILE ==== */
+@media (width <=768px) {
+  .collapsible-container {
+    aspect-ratio: auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .image,
+  .collapsible-container.active .image {
+    flex: 0 0 auto;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .image img {
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .text {
+    flex: 0 1 auto;
+    max-height: 0;
+    opacity: 1;
+    overflow: hidden;
+    padding: 0;
+    transition: max-height .35s ease, padding .35s ease;
+    width: 100%;
+  }
+
+  .collapsible-container.active .text {
+    max-height: 1000px;
+    padding: 1.25rem;
+  }
+}

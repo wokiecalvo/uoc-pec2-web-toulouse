@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss">
+    <title>Gallery - Toulouse Food Festival</title>
+</head>
+
+<body>
+    <header>
+        <include src="./views/navbar.html"></include>
+    </header>
+
+    <!-- Hero Section using new viewport units -->
+    <!-- Hero Section Removed -->
+
+    <div class="uoc-container gallery-container">
+
+        <!-- Bootstrap Carousel -->
+        <h2 class="section-title">Descubre los platos estrella</h2>
+        <div id="galleryCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="./assets/images/gallery_00.jpeg?as=webp" class="d-block w-100" alt="Festival Atmosphere">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Un festival de colores y sabores</h5>
+                        <p>Toulouse se llena de platos tradicionales</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="./assets/images/gallery_01.jpeg?as=webp" class="d-block w-100"
+                        alt="Culinary Masterpieces">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Obras maestras</h5>
+                        <p>Exquisitos platos preparados por los mejores chefs.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="./assets/images/gallery_02.jpeg?as=webp" class="d-block w-100" alt="Wine Tasting">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Un vino plato y un vino para cada ocasión</h5>
+                        <p>Descubre los mejores vinos de la región combinados con los platos tradicionales</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <!-- Grid with Container Queries -->
+        <h2 class="section-title">Momentos</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_03.jpeg?as=webp" alt="Gallery Image 3">
+                <div class="gallery-caption">
+                    <h3>Ingredientes locales</h3>
+                    <p>Ingredientes frescos.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_04.jpeg?as=webp" alt="Gallery Image 4">
+                <div class="gallery-caption">
+                    <h3>Postres tradicionales</h3>
+                    <p>Dulces de la casa.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_05.jpeg?as=webp" alt="Gallery Image 5">
+                <div class="gallery-caption">
+                    <h3>Platos únicos</h3>
+                    <p>Creaciones únicas.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_06.jpeg?as=webp" alt="Gallery Image 6">
+                <div class="gallery-caption">
+                    <h3>Platos saludables</h3>
+                    <p>De la granja a la mesa.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_07.jpeg?as=webp" alt="Gallery Image 7">
+                <div class="gallery-caption">
+                    <h3>Sabores originales</h3>
+                    <p>Productos frescos.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_08.jpeg?as=webp" alt="Gallery Image 8">
+                <div class="gallery-caption">
+                    <h3>Vino y plato</h3>
+                    <p>Perfección en cada bocado.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_09.jpeg?as=webp" alt="Gallery Image 9">
+                <div class="gallery-caption">
+                    <h3>Street Food</h3>
+                    <p>Snacks locales.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/images/gallery_10.jpeg?as=webp" alt="Gallery Image 10">
+                <div class="gallery-caption">
+                    <h3>La vida nocturna</h3>
+                    <p>Un paladar para todos los gustos.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+</body>
+
+</html>

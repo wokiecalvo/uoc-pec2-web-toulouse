@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss">
+    <title>Article - Toulouse Food Festival</title>
+</head>
+
+<body>
+    <header>
+        <include src="./views/navbar.html"></include>
+    </header>
+
+    <div class="uoc-container article-container">
+        <article class="blog-post">
+            <header class="article-header">
+                <h1>El Renacimiento de la Cocina Occitana</h1>
+                <div class="meta">
+                    <span><i class="fa-regular fa-calendar me-1"></i> 13 de Noviembre, 2025</span> |
+                    <span><i class="fa-regular fa-user me-1"></i> Por <strong>Chef Pierre</strong></span>
+                </div>
+            </header>
+
+            <div class="featured-image">
+                <img src="./assets/images/magret.jpeg" alt="Magret de pato tradicional">
+                <p class="caption">Magret de pato tradicional.</p>
+            </div>
+
+            <section class="article-content">
+                <p>
+                    La cocina de Occitania es mucho más que una simple colección de recetas; es un testimonio vivo de la
+                    historia y la cultura del sur de Francia. Desde los valles de los Pirineos hasta las orillas del
+                    Mediterráneo, cada plato cuenta una historia de resistencia, adaptación y amor por la tierra. En los
+                    últimos años, hemos sido testigos de un verdadero renacimiento de estas tradiciones, impulsado por
+                    una nueva generación de chefs que buscan reconectar con sus raíces.
+                </p>
+
+                <p>
+                    Históricamente, la gastronomía de esta región se ha caracterizado por el uso de ingredientes locales
+                    y de temporada. El pato, las alubias, las setas y las hierbas aromáticas no son solo componentes de
+                    un plato, sino símbolos de identidad. Este respeto por el producto es lo que ha permitido que
+                    recetas con siglos de antigüedad sigan siendo relevantes hoy en día, adaptándose a los paladares
+                    modernos sin perder su esencia.
+                </p>
+
+                <blockquote>
+                    "La verdadera innovación en la cocina no consiste en olvidar el pasado, sino en entenderlo tan
+                    profundamente que puedas proyectarlo hacia el futuro con respeto y creatividad."
+                    <cite>— Chef Pierre Gagnaire</cite>
+                </blockquote>
+
+                <p>
+                    <!-- Paragraph moved to Accordion -->
+                </p>
+
+                <h3>Profundizando en la Gastronomía</h3>
+
+                <div class="accordion" id="gastronomyAccordion">
+                    <!-- Item 1: Ingredientes -->
+                    <div class="accordion-item bg-dark text-white border-secondary">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button bg-dark text-white" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Ingredientes Clave
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                            data-bs-parent="#gastronomyAccordion">
+                            <div class="accordion-body">
+                                <ul class="ingredients-list mb-0">
+                                    <li><strong>Alubias de Tarbes</strong>: La base fundamental del Cassoulet perfecto.
+                                    </li>
+                                    <li><strong>Ajo Violeta de Cadours</strong>: Un sabor único con denominación de
+                                        origen.</li>
+                                    <li><strong>Trufa Negra del Périgord</strong>: El diamante negro de la cocina
+                                        francesa.</li>
+                                    <li>Hierbas de Provenza: La esencia aromática del sur.</li>
+                                    <li>Grasa de Pato: El oro líquido de la cocina occitana.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Técnicas -->
+                    <div class="accordion-item bg-dark text-white border-secondary">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed bg-dark text-white" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false"
+                                aria-controls="collapseTwo">
+                                Técnicas Modernas
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                            data-bs-parent="#gastronomyAccordion">
+                            <div class="accordion-body">
+                                <p class="mb-0">Las técnicas modernas de cocción, como el sous-vide o las
+                                    esferificaciones, han encontrado su lugar en la cocina tradicional, no para
+                                    reemplazar los métodos antiguos, sino para realzarlos. Un confit de pato cocinado a
+                                    baja temperatura mantiene una textura y un sabor que honran la tradición mientras
+                                    ofrecen una experiencia gastronómica superior.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Maridaje -->
+                    <div class="accordion-item bg-dark text-white border-secondary">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed bg-dark text-white" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false"
+                                aria-controls="collapseThree">
+                                Maridaje Recomendado
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                            data-bs-parent="#gastronomyAccordion">
+                            <div class="accordion-body">
+                                <p class="mb-0">Para acompañar estos platos robustos, nada mejor que los vinos de la
+                                    región. Un tinto con cuerpo de Cahors (Malbec) o un Madiran tánico son compañeros
+                                    ideales para el Cassoulet y el pato, limpiando el paladar y complementando la
+                                    riqueza de la grasa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="secondary-image">
+                    <img src="./assets/images/chef_2.jpeg" alt="Chef cocinando en cocina moderna">
+                    <p class="caption">La fusión de técnicas modernas y tradicionales en acción.</p>
+                </div>
+
+                <p>
+                    En conclusión, el futuro de la cocina occitana es brillante. Mientras sigamos valorando nuestros
+                    ingredientes y respetando nuestras técnicas, la evolución será natural y emocionante. Las Jornadas
+                    de Cocina Tradicional de este año son una invitación a todos para redescubrir estos sabores y
+                    celebrar la riqueza de nuestra herencia culinaria compartida.
+                </p>
+
+            </section>
+        </article>
+    </div>
+
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+@use "../variables";
+
+.speakers-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.speaker-card {
+    background-color: #444;
+    border-radius: 8px;
+    container-type: inline-size;
+    flex: 0 0 100%;
+    overflow: hidden;
+    padding-bottom: 1rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.speaker-img {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.speaker-name {
+    color: variables.$primary-text;
+    font-family: variables.$font-family-serif;
+    font-size: 1.5rem;
+    margin: 1rem 0 0.5rem;
+}
+
+.speaker-bio {
+    color: #ccc;
+    font-size: 5cqi;
+    padding: 0 1rem;
+}
+
+/* Tablet: 2 columns */
+@media (min-width: #{variables.$mqTablet}) {
+    .speaker-card {
+        flex: 0 0 calc(50% - 1rem);
+    }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: #{variables.$mqDesktop}) {
+    .speaker-card {
+        flex: 0 0 calc(33.333% - 1.333rem);
+    }
+}

@@ -2,58 +2,167 @@
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
+  background-color: variables.$primary-bg;
+  color: variables.$primary-text;
+  font-family: variables.$font-family-sans-serif;
+}
+
+/* --- FALLBACK LAYOUT (No Grid Support) --- */
+.poster {
+  align-items: center;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  margin: 0;
+  margin: 0 auto;
+  max-width: 1800px;
+  min-height: 100vh;
   padding: 2rem;
-  font-family: variables.$font-family-sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  background-color: variables.$uoc-bg;
-  color: variables.$uoc-corporate;
+  padding-top: 100px;
 }
 
-.uoc-container {
-  max-width: 800px;
-  margin: auto;
-  padding: 2rem;
-  border-radius: 2rem;
-  text-align: center;
-  background-color: #fff;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-.uoc-logo {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 1.5rem;
-  max-width: 200px;
+.poster__img {
   height: auto;
+  margin-bottom: 1rem;
+  max-width: 600px;
+  object-fit: cover;
+  width: 100%;
+}
 
-  @media (min-width: variables.$mqMinWidth) {
-    max-width: none;
+@layer base, layout, components;
+
+@layer base {
+  .poster {
+    container-type: inline-size;
   }
 }
 
-.uoc-title {
-  font-family: variables.$font-family-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: variables.$uoc-corporate;
-
-  @media (min-width: variables.$mqMinWidth) {
-    font-size: 36px;
+@layer components {
+  .poster__title {
+    font-family: variables.$font-family-serif;
+    font-size: 15cqi;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    order: -1;
+    text-align: center;
+    text-transform: uppercase;
   }
 }
 
-.uoc-footer {
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
+.poster__subtitle {
+  font-size: 1rem;
+  line-height: 1.4;
+  max-width: 600px;
   text-align: center;
+  text-transform: uppercase;
+}
+
+/* --- GRID LAYOUT --- */
+@supports (display: grid) {
+  .poster {
+    align-items: start;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: [col-start] repeat(4, [col-start] 1fr) [col-end];
+  }
+
+  .poster__img {
+    grid-column: col-start / col-end;
+    grid-row: 2;
+    justify-self: center;
+    margin-bottom: 0;
+    max-width: none;
+    width: 100%;
+  }
+
+  .poster__title {
+    font-size: 4rem;
+    grid-column: col-start / col-end;
+    grid-row: 1;
+    line-height: 1;
+    margin-bottom: 0;
+    text-align: left;
+    z-index: 10;
+  }
+
+  .poster__subtitle {
+    grid-column: col-start / col-end;
+    max-width: none;
+    text-align: justify;
+  }
+}
+
+/* ---------- TABLET ---------- */
+@media (min-width: #{variables.$mqTablet}) {
+
+  /* Fallback para Tablet */
+  .poster {
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+
+  /* Grid de Tablet */
+  @supports (display: grid) {
+    .poster {
+      gap: 0;
+      grid-template-columns: [col-start] repeat(8, [col-start] 1fr) [col-end];
+    }
+
+    .poster__img {
+      grid-column: col-start / col-end;
+      grid-row: 2;
+      z-index: 1;
+    }
+
+    .poster__subtitle {
+      align-self: end;
+      grid-column: col-start 5 / col-end;
+      grid-row: 2;
+      padding-bottom: 2rem;
+      padding-right: 1rem;
+      text-align: right;
+      z-index: 2;
+    }
+
+    .poster__title {
+      font-size: 6rem;
+      grid-column: col-start / col-end;
+    }
+  }
+}
+
+/* ---------- DESKTOP ---------- */
+@media (min-width: #{variables.$mqDesktop}) {
+  /* Grid for Desktop */
+  @supports (display: grid) {
+    .poster {
+      grid-template-columns: [col-start] repeat(12, [col-start] 1fr) [col-end];
+    }
+
+    .poster__title {
+      font-size: 8rem;
+      grid-column: col-start 2 / col-end;
+      justify-self: start;
+    }
+
+    .poster__img {
+      grid-column: col-start 4 / col-start 10;
+      grid-row: 2;
+      margin-top: -4rem;
+      z-index: 1;
+    }
+
+    .poster__subtitle {
+      align-self: end;
+      grid-column: col-start 9 / col-start 12;
+      grid-row: 2;
+      margin-top: 0;
+      padding-bottom: 4rem;
+      text-align: left;
+      z-index: 2;
+    }
+  }
 }
